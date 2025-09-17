@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BienVita - Sua Jornada de Saúde 🌿</title>
+  <link href="./img/header-background-image.png" />
+  <style>
+
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family:"https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap";
+      background-color: #fefae0;
+      color: #1e1e1e;
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho com imagem só na parte superior */
+    header {
+      /* position: relative; */
+      height: 550px;
+      background-image: url('./img/header-background-image.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f0fdfa;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    /* Overlay escuro para melhor contraste do texto */
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    /* Conteúdo do header centralizado e acima do overlay */
+    header>* {
+      position: relative;
+      /* z-index: 2; */
+      text-align: center;
+      padding: 0 20px;
+      max-width: 900px;
+    }
+
+    /* Título do header */
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 0.3em;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Subtítulo opcional */
+    header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      font-style: italic;
+      color: #d1f1e9;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1200px;
+      margin: 0px auto;
+      padding: 20px;
+    }
+
+    /* Sidebar e inputs permanecem iguais */
+    .sidebar h3 {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+
+    /* Cabeçalho */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    header h2 {
+      font-size: 3em;
+      color: #2f855a;
+      animation: pulse 1s infinite alternate;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #68d391;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.1);
+      }
+    }
+
+    /* Exibição de Pontos */
+    .points-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .points {
+      font-size: 2.5em;
+      color: #68d391;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .points:hover {
+      color: #2f855a;
+    }
+
+    /* Cards - Receitas e Exercícios */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    /* Cabeçalho */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    header h2 {
+      font-size: 3em;
+      color: #2f855a;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #68d391;
+    }
+
+    /* Exibição de Pontos */
+    .points-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .points {
+      font-size: 2.5em;
+      color: #68d391;
+      font-weight: bold;
+    }
+  
+  /* Cards - Receitas e Exercícios */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background-color: #f5f5dc;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .card h4 {
+      font-size: 1.5em;
+      margin: 15px 0;
+      color: #2f855a;
+    }
+
+    .card p {
+      color: #4a5568;
+      margin-bottom: 15px;
+    }
+
+    .card button {
+      background-color: #48bb78;
+      color: #f5f5dc;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #38a169;
+    }
+
+    /* Exercícios */
+    .exercise-btn {
+      background-color: #f5f5dc;
+      border: 1px solid #48bb78;
+      padding: 20px;
+      border-radius: 20px;
+      font-size: 1.1em;
+      font-weight: 600;
+      color: #38a169;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .exercise-btn:hover {
+      background-color: #38a169;
+      color: white;
+    }
+
+    /* Monitor BPM */
+    .bpm-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .bpm-display {
+      font-size: 2.5em;
+      color: #706060;
+      font-weight: bold;
+    }
+
+    .bpm-button {
+      background-color: #f56565;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .bpm-button:hover {
+      background-color: #e53e3e;
+    }
+
+    /* Troca de Pontos */
+    .reward-list {
+      text-align: left;
+      font-size: 1.2em;
+      margin-top: 20px;
+    }
+
+    .reward-list li {
+      color: #38a169;
+      margin-bottom: 10px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      header h2 {
+        font-size: 2.5em;
+      }
+
+      header p {
+        font-size: 1em;
+      }
+    }
+
+    /* Melhorar o layout da parte de exercícios */
+    .exercise-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .exercise-card {
+      background-color: #f5f5dc;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .exercise-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .exercise-card h4 {
+      font-size: 1.5em;
+      margin: 15px 0;
+      color: #2f855a;
+    }
+
+    .exercise-card p {
+      color: #4a5568;
+      margin-bottom: 15px;
+    }
+
+    .exercise-card button {
+      background-color: #48bb78;
+      color: #f5f5dc;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s ease;
+    }
+
+    .exercise-card button:hover {
+      background-color: #f5f5dc;
+    }
+  </style>
+</head>
+
+<div class="container">
+  <header>
+    <h2></h2>
+    <p></p>
+  </header>
+  <nav style="text-align: center;">
+    
+          <button class="toggle-btn"
+            style="font-weight:bold; background:none; border:none; color:rgb(0, 0, 0); cursor:pointer; padding:0; font-size:inherit;">
+            Quem somos
+          </button>
+          <div class="explicacao" style="display:none; margin-left: 20px;">
+            No BienVita, acreditamos que cuidar da saúde e do bem-estar pode e deve ser simples, leve e acessível para
+            todos. .
+          </div>
+
+      <script>
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const explicacao = btn.nextElementSibling;
+            if (explicacao.style.display === 'none') {
+              explicacao.style.display = 'block';
+            } else {
+              explicacao.style.display = 'none';
+            }
+          });
+        });
+      </script>
+  </nav>
+  </header>
+
+  <!-- Exibição de Pontos -->
+  <!--  <div class="points-container"> -->
+  <!-- <p>Pontuação Atual:</p> -->
+  <!-- <div id="points" class="points"> 22 🌿</div> -->
+  <!-- </div> -->
+
+  <div style="padding: 20px 0 0 0">
+    <!-- Receitas -->
+    <h3 class="text-center text-2xl text-green-700 mb-6">🍽️ Receitas Saudáveis</h3>
+    <div class="cards">
+      <div class="card">
+        <img
+          src="https://static01.nyt.com/images/2023/12/20/multimedia/ND-Acai-Bowl-wbkv/ND-Acai-Bowl-wbkv-master768.jpg?quality=75&auto=webp"
+          alt="Bowl de Açaí">
+        <h4>Bowl de Açaí</h4>
+        <p>Fonte de energia e antioxidantes para começar o dia com tudo!</p>
+        <button onclick="confirmarReceita(this)">Fiz essa receita!</button>
+
+      </div>
+      <div class="card">
+        <img
+          src="https://s2-receitas.glbimg.com/1AQ4iFEbY4mFbBTaFYoAEM3jc7U=/0x0:1280x800/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_1f540e0b94d8437dbbc39d567a1dee68/internal_photos/bs/2022/R/g/zrkOkJRGCIN3jzUncZEw/salada-tropical-receita.jpg"
+          alt="Salada Tropical Detox">
+        <h4>Salada Tropical</h4>
+        <p>Refresca, limpa e hidrata seu corpo com essa deliciosa salada.</p>
+        <button onclick="confirmarReceita(this)">Fiz essa receita!</button>
+
+
+      </div>
+      <div class="card">
+        <img
+          src="https://s2-receitas.glbimg.com/YbPv8lxKPnd61JXhES39Vpl75tU=/1200x/smart/filters:cover():strip_icc()/i.s3.glbimg.com/v1/AUTH_1f540e0b94d8437dbbc39d567a1dee68/internal_photos/bs/2024/a/5/696znnSFCk0VU0BuduIw/suco-verde-detox-da-mariana-ferrao.jpg"
+          alt="Smoothie Verde">
+        <h4>Smoothie Verde</h4>
+        <p>Hidratante e desintoxicante, o smoothie perfeito para o seu bem-estar!</p>
+        <button onclick="confirmarReceita(this)">Fiz essa receita!</button>
+
+      </div>
+      <div class="card">
+        <img src="https://static.itdg.com.br/images/640-440/53e47bf452300d58b8e741ae370eae4f/365870-original.jpg"
+          alt="Panquecas de Aveia">
+        <h4>Panquecas de Aveia</h4>
+        <p>Saudáveis e deliciosas, ideais para o café da manhã ou lanche.</p>
+        <button onclick="confirmarReceita(this)">Fiz essa receita!</button>
+
+
+      </div>
+      <div class="card">
+        <img
+          src="https://www.receitasnestle.com.br/sites/default/files/srh_recipes/3c4aa45275f179d4d399a239912de328.jpg"
+          alt="Ovos mexidos">
+        <h4>Ovos mexidos</h4>
+        <p>Simples e rápido para o café da manhã</p>
+        <button onclick="confirmarReceita(this)">Fiz essa receita!</button>
+
+
+      </div>
+      <div class="card">
+        <img src="https://camilanacozinha.com/wp-content/uploads/2014/05/Barra-de-cereal-caseira.jpg"
+          alt="Barrinha de aveia com coco">
+        <h4>Barrinha de aveia com coco</h4>
+        <p>Ideal para um lanche</p>
+        <button onclick="confirmarReceita(this)">Fiz essa receita!</button>
+
+      </div>
+    </div>
+
+    <!-- Pontuação atual -->
+    <div class="points-container" style="text-align:center; margin-bottom: 20px;">
+      <h3>Pontos: <span id="points">0 🌿</span></h3>
+    </div>
+
+    <style>
+      .points-animation {
+        position: absolute;
+        color: #22c55e;
+        font-weight: bold;
+        animation: floatUp 2s ease forwards;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1000;
+      }
+
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        100% {
+          opacity: 0;
+          transform: translateY(-40px);
+        }
+      }
+    </style>
+
+    <script>
+      let pontos = 0;
+      const pointsDisplay = document.getElementById('points');
+
+      function addPoints(valor) {
+        pontos += valor;
+        pointsDisplay.textContent = pontos + ' 🌿';
+      }
+
+      function subtractPoints(valor) {
+        pontos -= valor;
+        pointsDisplay.textContent = pontos + ' 🌿';
+      }
+
+      function confirmarReceita(botao) {
+        if (confirm('Você já concluiu essa receita?')) {
+          addPoints(5);
+          mostrarAnimacaoPontos(botao, '+5 pontos!');
+
+          console.log("Pontos acumulados: " + pontos);
+        }
+      }
+
+      function confirmarExercicio(botao) {
+        if (confirm('Você já concluiu esse exercício?')) {
+          addPoints(5);
+          mostrarAnimacaoPontos(botao, '+5 pontos!');
+
+          console.log("Pontos acumulados: " + pontos);
+        }
+      }
+
+      function resgatarPremio(value) {
+        if (value > pontos) {
+          alert("Você não tem saldo suficiente para resgatar esse prêmio!");
+          return;
+        }
+
+        if (confirm('Você deseja realmente resgatar esse prêmio?')) {
+          subtractPoints(value);
+
+          console.log("Pontos acumulados: " + pontos);
+        }
+      }
+
+      function mostrarAnimacaoPontos(botao, texto) {
+        const anim = document.createElement('span');
+        anim.textContent = texto;
+        anim.className = 'points-animation';
+
+        const rect = botao.getBoundingClientRect();
+
+        anim.style.left = rect.left + window.scrollX + 'px';
+        anim.style.top = rect.top + window.scrollY - 20 + 'px';
+
+        document.body.appendChild(anim);
+
+        setTimeout(() => {
+          anim.remove();
+        }, 2000);
+      }
+    </script>
+
+    <h3 class="text-center text-2xl text-green-700 mb-6">🏃‍♂️ Exercícios para Você</h3>
+    <div class="exercise-section">
+      <div class="exercise-card">
+        <img
+          src="https://img.freepik.com/free-vector/aesthetic-yoga-poses-vector-with-health-body-illustrations-set_53876-105621.jpg"
+          alt="Ioga" width="180">
+        <h4>Ioga 🧘‍♀️</h4>
+        <p>Aumente sua flexibilidade e concentre sua mente.</p>
+        <button onclick="confirmarExercicio(this)">Fiz esse exercício!</button>
+
+
+      </div>
+      <div class="exercise-card">
+        <img src="https://www.brdanutricao.com.br/wp-content/uploads/2024/02/caminhada-emagrece.jpg" alt="Caminhada"
+          width="180">
+        <h4>Caminhada 🚶</h4>
+        <p>Exercício simples, mas eficaz para a saúde cardiovascular.</p>
+        <button onclick="confirmarExercicio(this)">Fiz esse exercício!</button>
+
+      </div>
+      <div class="exercise-card">
+        <img
+          src="https://img.freepik.com/vetores-premium/conjunto-de-corredores-de-silhuetas-na-ilustracao-vetorial-de-mulheres-sprint_769373-7397.jpg"
+          alt="Corrida" width="180">
+        <h4>Corrida 🏃‍♀️</h4>
+        <p>Melhora a resistência e ajuda no emagrecimento. Vamos correr?</p>
+        <button onclick="confirmarExercicio(this)">Fiz esse exercício!</button>
+
+
+      </div>
+      <div class="exercise-card">
+        <img
+          src="https://static.vecteezy.com/ti/vetor-gratis/p1/6417734-mulher-fazendo-flexoes-exercicio-ilustracao-plana-isolada-em-fundo-branco-vetor.jpg"
+          alt="Flexões" width="180">
+        <h4>Flexões</h4>
+        <p>Fortaleça o peito, os ombros e os tríceps com esse exercício simples!</p>
+        <button onclick="confirmarExercicio(this)">Fiz esse exercício!</button>
+      </div>
+    </div>
+
+    <!-- Monitor de BPM -->
+    <section class="bpm-container" aria-label="Monitor de Batimentos Cardíacos">
+      <h2 class="text-2xl text-green-700 flex items-center gap-2">
+        <span aria-hidden="true">❤️</span> Monitor de Batimentos (BPM)
+      </h2>
+      <output id="bpm" class="bpm-display" role="status" aria-live="polite" aria-atomic="true">--</output>
+      <button class="bpm-button" type="button" aria-pressed="false" aria-controls="bpm" id="bpm-button">
+        Iniciar Medição
+      </button>
+    </section>
+
+    <section class="bpm-container" aria-label="Monitor de Batimentos Cardíacos"
+      style="max-width: 350px; margin: 20px auto; text-align:center; font-family: sans-serif;">
+      </h2>
+
+      <output id="bpm" class="bpm-display" role="status" aria-live="polite" aria-atomic="true"
+        style="font-size: 3rem; font-weight: bold; margin-bottom: 10px;">--</output>
+
+      <div style="position: relative; height: 80px; margin-bottom: 20px;">
+        <canvas id="bpm-graph" width="300" height="80"
+          style="border:1px solid #f7f5f5;background: #fffefe;"></canvas>
+
+        <!-- Linha vertical pulsante -->
+        <div id="bpm-line"
+     style="position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 50px;
+            border-radius: 3px;
+            animation: pulse 3s infinite;
+            animation-play-state: paused;
+            background-color: #22c55e;
+            box-shadow: 0 0 10px #b9231888;">
+</div>
+              ></div>
+      </div>
+
+      <style>
+        @keyframes pulse {
+
+          0%,
+          100% {
+            transform: translateX(-50%) scaleY(1);
+            opacity: 0.7;
+          }
+
+          50% {
+            transform: translateX(-50%) scaleY(1.5);
+            opacity: 1;
+          }
+        }
+      </style>
+
+      <script>
+        const bpmDisplay = document.getElementById('bpm');
+        const bpmButton = document.getElementById('bpm-button');
+        const bpmLine = document.getElementById('bpm-line');
+        const canvas = document.getElementById('bpm-graph');
+        const ctx = canvas.getContext('2d');
+
+        let intervalId = null;
+        const dataPoints = [];
+        const maxPoints = 100; // número de pontos no gráfico
+
+        // Gera BPM aleatório entre 60 e 100
+        function gerarBPMaleatorio() {
+          return Math.floor(Math.random() * 40) + 60;
+        }
+
+        // Mapeia BPM para cor (verde < 80, amarelo < 90, vermelho >= 90)
+        function corPorBPM(bpm) {
+          if (bpm < 40) return '#dc2626'; // vermelho
+          if (bpm < 120) return '#dc2626'; // vermelho
+          return '#dc2626'; // vermelho
+        }
+
+        // Desenha o gráfico no canvas
+        function desenharGrafico() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          if (dataPoints.length < 2) return;
+
+          // Define estilo da linha de acordo com último bpm
+          const lastBPM = dataPoints[dataPoints.length - 1];
+          const strokeColor = corPorBPM(lastBPM);
+
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 3;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+
+          ctx.beginPath();
+          const step = canvas.width / (maxPoints - 1);
+
+          dataPoints.forEach((bpm, i) => {
+            // Mapeia bpm para posição y (60 - 100 bpm => altura do canvas invertida)
+            const y = canvas.height - ((bpm - 60) / 40) * canvas.height;
+            const x = i * step;
+
+            if (i === 0) {
+              ctx.moveTo(x, y);
+            } else {
+              ctx.lineTo(x, y);
+            }
+          });
+          ctx.stroke();
+        }
+
+        // Atualiza a linha pulsante e texto com cor de acordo com BPM
+        function atualizarCorBPM(bpm) {
+          const color = corPorBPM(bpm);
+          bpmDisplay.style.color = color;
+          bpmLine.style.backgroundColor = color;
+          bpmLine.style.boxShadow = `0 0 10px ${color}88`;
+        }
+
+        function startBPM() {
+          if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+            bpmDisplay.textContent = '--';
+            bpmButton.textContent = 'Iniciar Medição';
+            bpmButton.setAttribute('aria-pressed', 'false');
+            bpmLine.style.animationPlayState = 'paused';
+            dataPoints.length = 0;
+            desenharGrafico();
+            bpmDisplay.style.color = '#000'; // volta para cor padrão
+            bpmLine.style.backgroundColor = '#22c55e';
+            bpmLine.style.boxShadow = '0 0 10px #22c55e88';
+          } else {
+            intervalId = setInterval(() => {
+              const bpm = gerarBPMaleatorio();
+              bpmDisplay.textContent = bpm;
+              atualizarCorBPM(bpm);
+
+              // Atualiza animação para batimento sincronizado
+              const duration = 60 / bpm;
+              bpmLine.style.animationDuration = duration + 's';
+              bpmLine.style.animationPlayState = 'running';
+
+              // Atualiza dados do gráfico
+              if (dataPoints.length >= maxPoints) dataPoints.shift();
+              dataPoints.push(bpm);
+
+              desenharGrafico();
+            }, 1000);
+
+            bpmButton.textContent = 'Parar Medição';
+            bpmButton.setAttribute('aria-pressed', 'true');
+          }
+        }
+
+        bpmButton.addEventListener('click', startBPM);
+      </script>
+
+
+      <!-- Troca de Pontos -->
+      <h3 class="text-2xl text-green-700">🎁 Troque seus Pontos</h3>
+      <ul class="reward-list">
+        <ul id="premios-lista">
+          <button onclick="resgatarPremio(10)">Resgatar Vale beijo do Márcio (10🌿)</button>
+          <button onclick="resgatarPremio(20)">Resgatar Gift Card Netflix (20🌿)</button>
+          <button onclick="resgatarPremio(50)">Resgatar Camisa Fitness (50🌿)</button>
+          <button onclick="resgatarPremio(60)">Resgatar Vale Cappuccino (60🌿)</button>
+
+        </ul>
+
+      </ul>
+  </div>
+
+
+  <script>
+    let pontos = 1;
+    const pointsDisplay = document.getElementById("points");
+    const bpmDisplay = document.getElementById("bpm");
+
+    // Função para adicionar pontos
+    function addPoints(pontosGanho) {
+      pontos += pontosGanho;
+      pointsDisplay.textContent = `${pontos} `;
+    }
+
+    // Função para simular os batimentos cardíacos
+    function startBPM() {
+      setInterval(() => {
+        let bpmSimulado = 100 + Math.floor(Math.random() * 60);
+        bpmDisplay.textContent = `${bpmSimulado} bpm`;
+      }, 3000);
+    }
+  </script>
+
+  <!-- <script src="./Untitled-1.js"></script> -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+
+
+  </body>
+
+</html>
